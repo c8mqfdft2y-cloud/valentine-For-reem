@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body { text-align: center; font-family: 'Arial', sans-serif; background-color: #ffeef2; padding-top: 50px; overflow-x: hidden; }
+        .container { max-width: 400px; margin: auto; padding: 20px; }
+        img { width: 280px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h2 { color: #ff4d6d; margin-bottom: 30px; }
+        .buttons { height: 60px; position: relative; }
+        button { padding: 15px 30px; font-size: 18px; cursor: pointer; border: none; border-radius: 50px; margin: 10px; transition: 0.3s; }
+        #yesBtn { background-color: #ff4d6d; color: white; font-weight: bold; }
+        #noBtn { background-color: #adb5bd; color: white; position: absolute; left: 50%; transform: translateX(20px); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="content">
+            <img id="mainImage" src="https://media.tenor.com/L2V6SST_v_IAAAAi/bear-cute.gif">
+            <h2 id="questionText">Sara, will you be my Valentine? ❤️</h2>
+            <div class="buttons" id="btnGroup">
+                <button id="yesBtn" onclick="celebrate()">Yes 😍</button>
+                <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No 😢</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function celebrate() {
+            // 1. تغيير النص
+            document.getElementById('questionText').innerHTML = "YAAAAY!! ❤️<br>معصمني في ناس عيو؟";
+            
+            // 2. تغيير الصورة لرابط صورتك اللي بعتيها
+            document.getElementById('mainImage').src = "https://i.ibb.co/MxwNnf40/IMG-5809.jpg";
+            
+            // 3. إخفاء الأزرار
+            document.getElementById('btnGroup').style.display = "none";
+
+            // 4. تشغيل الألعاب النارية (Fireworks)
+            var duration = 10 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>
